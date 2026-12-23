@@ -47,3 +47,7 @@ The prototype uses Astro, TypeScript and Tailwind CSS. The recommendation engine
 Review catalog entries against vendor pages every 90 days. Prices are in USD and can change. Hosting and usage charges may be separate from development subscriptions. Time estimates are rough planning ranges.
 
 The prototype has no accounts, saved profiles, analytics, or backend. It guides users through building their own projects.
+
+## Contributing
+
+See [Contributing.md](Contributing.md) for setup, review, and catalog guidelines.
