@@ -1,0 +1,26 @@
+---
+import { icon } from '../icons.ts';
+import { defaults } from '../pathway.ts';
+import type { QuestionGroup } from '../questions.ts';
+
+interface Props {
+  group: QuestionGroup;
+  index: number;
+}
+
+const { group: [name, title, description, options], index } = Astro.props;
+const multiple = name === 'features' || name === 'resources';
+---
+<fieldset class="question">
+  <legend><span class="question-number">{String(index + 1).padStart(2, '0')}</span>{title}</legend>
+  <p class="question-help">{description}</p>
+  <div class:list={['options flex flex-wrap gap-2', { 'project-options': name === 'project' }]}>
+    {Object.entries(options).map(([value, [label, symbol]]) => (
+      <label class="option">
+        <input type={multiple ? 'checkbox' : 'radio'} name={name} value={value} checked={defaults[name] === value} />
+        {symbol && <Fragment set:html={icon(symbol, 18)} />}<span>{label}</span>
+        <span class="selected-mark" set:html={icon('check', 14)} />
+      </label>
+    ))}
+  </div>
+</fieldset>

@@ -1,0 +1,28 @@
+{
+  "name": "vibestack",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A personalized guide to building software with AI.",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run typecheck && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check && tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  }
+}

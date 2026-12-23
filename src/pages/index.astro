@@ -1,0 +1,84 @@
+---
+import '../styles.css';
+import { icon } from '../icons.ts';
+import { groups } from '../questions.ts';
+import { nav } from '../navigation.ts';
+import QuestionGroup from '../components/QuestionGroup.astro';
+import markUrl from '../../assets/mark.svg?url';
+import workflowUrl from '../../assets/workflow.svg?url';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Get a personalized, practical guide to building software with AI." />
+    <title>Stack builder | VibeStack</title>
+    <link rel="icon" href={markUrl} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand flex items-center gap-2.5" href="#builder"><img src={markUrl} width="38" height="38" alt="" /><span>VibeStack</span></a>
+      <div class="nav-heading">Workspace</div>
+      <nav class="nav-links">{nav.map(([id, label, symbol]) => (
+        <a href={`#${id}`} data-route={id}><Fragment set:html={icon(symbol)} /><span>{label}</span></a>
+      ))}</nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><Fragment set:html={icon('shield', 20)} /><div><strong>Private by design</strong><p>Your answers stay in this tab.</p></div></div>
+        <div class="version"><span class="status-dot"></span> V1 prototype</div>
+      </div>
+    </aside>
+    <button class="menu-backdrop" type="button" aria-label="Close navigation"></button>
+    <div class="page">
+      <header class="topbar flex items-center justify-between">
+        <div class="breadcrumbs">
+          <button class="menu-button icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><Fragment set:html={icon('menu')} /></button>
+          <span class="crumb-parent">Workspace</span><span class="crumb-separator"><Fragment set:html={icon('chevron', 15)} /></span>
+          <span id="current-page">Stack builder</span>
+        </div>
+        <button class="theme-button" type="button" id="theme-toggle"></button>
+      </header>
+      <main id="main" tabindex="-1" class="content">
+        <noscript><p>VibeStack needs JavaScript to generate your pathway. Please enable it and reload.</p></noscript>
+        <div id="builder-view">
+          <section class="hero flex items-center justify-between gap-6" aria-labelledby="hero-title">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="status-dot"></span> Stack builder</div>
+              <h1 id="hero-title">Build with AI, <span class="highlight">your way.</span></h1>
+              <p>Get a personalized set of tools, agents, and practical steps for your next project.</p>
+              <div class="hero-actions flex flex-wrap items-center gap-4">
+                <button type="submit" form="questionnaire" class="primary-button">Get my stack <Fragment set:html={icon('arrow', 18)} /></button>
+                <span class="time-note"><Fragment set:html={icon('clock', 16)} /> About 3 minutes</span>
+              </div>
+            </div>
+            <img class="hero-art" src={workflowUrl} width="340" height="180" alt="" />
+          </section>
+          <div class="workspace-grid grid items-start gap-6">
+            <section class="panel questionnaire-panel" aria-labelledby="questionnaire-title">
+              <div class="panel-heading flex items-center gap-3">
+                <div class="heading-icon blue" set:html={icon('sliders', 21)} />
+                <div><h2 id="questionnaire-title">Project questionnaire</h2><p>Tell us what you’re building.</p></div>
+                <span class="count-badge">6 questions</span>
+              </div>
+              <form id="questionnaire">
+                {groups.map((group, index) => <QuestionGroup group={group} index={index} />)}
+                <div class="form-footer flex items-center justify-between gap-4">
+                  <button class="primary-button" type="submit">Get my stack <Fragment set:html={icon('arrow', 18)} /></button>
+                  <button class="text-button" type="reset">Reset answers</button>
+                </div>
+              </form>
+            </section>
+            <section class="panel result-panel" id="result-panel" aria-labelledby="result-title">
+              <h2 id="result-title">Your pathway</h2>
+            </section>
+          </div>
+        </div>
+        <section id="tools-view" class="secondary-view" hidden></section>
+        <section id="how-view" class="secondary-view" hidden></section>
+      </main>
+    </div>
+    <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+    <script>import '../main.ts';</script>
+  </body>
+</html>

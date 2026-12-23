@@ -1,22 +1,49 @@
 # VibeStack
 
-VibeStack helps people get started building software with AI. Answer a short questionnaire to receive a personalized stack and a step-by-step pathway with copy-ready prompts.
+VibeStack helps people get started building software with AI. Answer a short questionnaire to get a personalized stack, a tool guide, and a practical build plan with copy-ready prompts.
 
-## What it will provide
+## Run locally
 
-- **Tool map** — A recommended builder and a free alternative, with pricing notes and limits.
-- **Agent team** — Suggested agents for planning, coding, reviewing, and interface design.
-- **Recommended combination** — A primary stack and a free option, with explanations of the fit.
-- **Skills to add** — Guidance on specs, project rules, testing, security, design, and Git.
-- **Starter folder** — A planning file structure with notes for each file.
-- **Build plan** — Practical steps from the first spec through deployment and security review.
+Install Node.js 22.23.4 or newer. Node 24 is recommended. Then run
 
-Recommendations will use project type, coding experience, budget, available time, desired features, and existing resources. The same answers will produce the same result.
+```sh
+npm ci
+npm run dev
+```
 
-## Scope
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use `npm run dev -- --port 8001` to choose another port.
 
-VibeStack guides users through building their own projects. V1 will keep questionnaire answers in the browser session and will not require an account. Pricing and free-tier limits will be dated and linked to vendor pages.
+## Checks
 
-## Project status
+```sh
+npm run check
+npm run build
+```
 
-The product requirements, design system, proposed module architecture, and initial tool research have been drafted. Application implementation has not started. The next milestone is to finalize the catalog and implement the questionnaire and recommendation rules with tests.
+`check` runs Astro and strict TypeScript checking and the tests. The production build is written to `dist/`. Run `npm run preview` to inspect it locally.
+
+## Project structure
+
+| Location | Purpose |
+| --- | --- |
+| `src/pages/index.astro` | Static page shell and layout |
+| `src/components/QuestionGroup.astro` | Reusable questionnaire controls |
+| `src/questions.ts` | Questionnaire definitions |
+| `src/main.ts` | Interactive questionnaire, navigation, and result rendering |
+| `src/pathway.ts` | Pure recommendation rules and build guidance |
+| `src/types.ts` | Shared domain types |
+| `src/catalog.ts` | Tool pricing, capabilities, and review dates |
+| `src/styles.css` | Tailwind theme, design tokens, and print styles |
+| `assets/` | Local artwork and self-hosted fonts with licenses |
+| `public/` | Font licenses and static hosting headers |
+| `astro.config.ts` | Astro configuration and Tailwind integration |
+| `tests/` | TypeScript tests using Node.js |
+| `docs/` | Product requirements, design system, architecture, and research |
+
+## Development notes
+
+The prototype uses Astro, TypeScript and Tailwind CSS. The recommendation engine runs in the browser, and questionnaire answers are kept in memory. Deploy `dist/` to a static host. The `public/_headers` file supplies security headers on hosts that support it. Configure equivalent Content Security Policy and security headers on other hosts.
+
+Review catalog entries against vendor pages every 90 days. Prices are in USD and can change. Hosting and usage charges may be separate from development subscriptions. Time estimates are rough planning ranges.
+
+The prototype has no accounts, saved profiles, analytics, or backend. It guides users through building their own projects.
