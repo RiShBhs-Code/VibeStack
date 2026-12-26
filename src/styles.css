@@ -391,7 +391,7 @@ h1, h2, h3, h4 { color: var(--ink); }
 .result-sections summary > svg:last-child { margin-left: auto; color: var(--muted); }
 .result-sections details[open] summary > svg:last-child { transform: rotate(180deg); }
 .section-body { padding: 0 0 16px; }
-.section-body h4 { font-size: 14px; margin: 12px 0 6px; }
+.section-body h3 { font-size: 14px; margin: 12px 0 6px; }
 .tool-card { border-radius: 10px; padding: 14px; margin: 8px 0; }
 .tool-title { flex-wrap: wrap; }
 .tool-card p { margin-top: 5px; }

@@ -70,11 +70,11 @@ function renderResult(): void {
     <pre id="copy-${id}" tabindex="-1">${escapeHtml(text)}</pre></div>`;
   const bodies = [
     toolCard(current.builderId) + toolCard(current.freeBuilder) +
-      (current.backendTools.length ? `<h4>Backend and integrations</h4>${current.backendTools.map(toolCard).join('')}` : ''),
+      (current.backendTools.length ? `<h3>Backend and integrations</h3>${current.backendTools.map(toolCard).join('')}` : ''),
     `<div class="team-list">${current.team.map(([task, id]) => `<div><strong>${task}</strong>
       <p>${catalog[id].name} · ${catalog[id].price === 0 ? 'Free tier' : 'Paid'}</p></div>`).join('')}</div>`,
-    `<div class="combination"><h4>Primary combination</h4><p>${catalog[current.builderId].name} + ${catalog[current.reviewId].name}</p>
-      <p>${current.why}</p>${current.reuse.map(note => `<p>${note}</p>`).join('')}</div><div class="combination"><h4>Free combination</h4>
+    `<div class="combination"><h3>Primary combination</h3><p>${catalog[current.builderId].name} + ${catalog[current.reviewId].name}</p>
+      <p>${current.why}</p>${current.reuse.map(note => `<p>${note}</p>`).join('')}</div><div class="combination"><h3>Free combination</h3>
       <p>${catalog[current.freeBuilder].name} + ${catalog['claude-review'].name}</p>
       <p>Use the free allowances and review a redacted diff with a separate provider. Limits may interrupt a build.</p></div>`,
     `<div class="skill-list">${current.skills.map(([name, essential, reason]) => `<div><strong>${name}</strong>
@@ -84,7 +84,7 @@ function renderResult(): void {
       This rough estimate uses project scope and representative weekly hours.</p>
       <ol class="build-steps">${current.steps.map(([title, description, prompt], i) => `<li><strong>${title}</strong><p>${description}</p>
         <details class="step-prompt"><summary>View step prompt</summary>${copyBlock(`step-${i}`, prompt, 'prompt')}</details></li>`).join('')}</ol>
-      <h4>Starter prompt</h4>${copyBlock('prompt', current.prompt, 'prompt')}`,
+      <h3>Starter prompt</h3>${copyBlock('prompt', current.prompt, 'prompt')}`,
   ];
   resultPanel.innerHTML = `
     <div class="panel-heading flex items-center gap-3"><div class="heading-icon purple">${icon('route', 21)}</div>
