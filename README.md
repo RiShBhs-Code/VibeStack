@@ -8,6 +8,7 @@ Install Node.js 22.23.4 or newer. Node 24 is recommended. Then run
 
 ```sh
 npm ci
+npx playwright install chromium
 npm run dev
 ```
 
@@ -17,10 +18,11 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use `npm run dev -- --port 
 
 ```sh
 npm run check
+npm run test:e2e
 npm run build
 ```
 
-`check` runs Astro and strict TypeScript checking and the tests. The production build is written to `dist/`. Run `npm run preview` to inspect it locally.
+`check` runs Astro, strict TypeScript checking, and the Node.js tests. `test:e2e` starts the local app on port 8001 and runs the Chromium browser suite. The production build is written to `dist/`. Run `npm run preview` to inspect it locally.
 
 ## Project structure
 
@@ -38,6 +40,7 @@ npm run build
 | `public/` | Font licenses and static hosting headers |
 | `astro.config.ts` | Astro configuration and Tailwind integration |
 | `tests/` | TypeScript tests using Node.js |
+| `e2e/` | Playwright browser regression tests |
 | `docs/` | Product requirements, design system, architecture, and research |
 
 ## Development notes

@@ -8,10 +8,12 @@ Install Node.js 22.23.4 or newer. The version in `.nvmrc` is recommended.
 
 ```sh
 npm ci
+npx playwright install chromium
 npm run dev
 ```
 
 Open http://127.0.0.1:8000. Run `npm run check` and `npm run build` before submitting a pull request.
+Run `npm run test:e2e` for Chromium browser tests covering questionnaire flows, copy actions, navigation, printing, mobile behavior and axe accessibility checks.
 
 ## Make a change
 

@@ -9,3 +9,5 @@ coverage/
 Thumbs.db
 
 .astro/
+playwright-report/
+test-results/

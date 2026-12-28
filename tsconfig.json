@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "astro.config.ts"]
+  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "e2e/**/*", "astro.config.ts", "playwright.config.ts"]
 }
